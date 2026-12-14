@@ -3,14 +3,35 @@ import Link from "next/link";
 import Image from "next/image";
 import {
 	Facebook,
-	Twitter,
 	Instagram,
 	Linkedin,
 	Mail,
 	Phone,
 	MapPin,
 	ArrowRight,
+	type LucideIcon,
 } from "lucide-react";
+import {
+	companyInfo,
+	quickLinks,
+	productLinks,
+	contactInfo,
+	socialLinks,
+	type ContactItemType,
+	type SocialPlatform,
+} from "@/lib/footer-data/footer-data";
+
+const contactIcons: Record<ContactItemType, LucideIcon> = {
+	address: MapPin,
+	phone: Phone,
+	email: Mail,
+};
+
+const socialIcons: Record<SocialPlatform, LucideIcon> = {
+	facebook: Facebook,
+	instagram: Instagram,
+	linkedin: Linkedin,
+};
 
 const Footer = () => {
 	const currentYear = new Date().getFullYear();
@@ -22,78 +43,56 @@ const Footer = () => {
 				<div className='space-y-6'>
 					<div className='flex items-center gap-2'>
 						<Image
-							src='/images/logos/evolving-trade-footer-logo.webp'
-							alt='Evolving Trade Solutions Logo'
-							width={180}
-							height={60}
+							src={companyInfo.logo.src}
+							alt={companyInfo.logo.alt}
+							width={companyInfo.logo.width}
+							height={companyInfo.logo.height}
 							className='w-auto object-contain'
 						/>
 					</div>
 					<p className='text-gray-300 text-sm leading-relaxed'>
-						Evolving Trade Solutions is a trusted name in the global
-						import-export industry, delivering premium quality
-						products with a commitment to integrity and
-						sustainability.
+						{companyInfo.text}
 					</p>
 				</div>
 
 				{/* Quick Links */}
 				<div>
 					<h3 className='text-xl font-semibold mb-6 relative inline-block'>
-						Quick Links{" "}
+						{quickLinks.title}{" "}
 						<span className='absolute-bottom-2 left-0 w-1/2 h-1 bg-tertiary-ocean rounded-full'></span>
 					</h3>
 					<ul className='space-y-3'>
-						{["Home", "About Us", "Products", "Contact Us"].map(
-							(item) => (
-								<li key={item}>
-									<Link
-										href={
-											item === "Home"
-												? "/"
-												: item === "Products"
-													? "/product"
-													: `/${item
-															.toLowerCase()
-															.replace(" ", "-")}`
-										}
-										className='text-gray-300 hover:text-tertiary-ocean transition-colors flex items-center gap-2 group'
-									>
-										<ArrowRight
-											size={16}
-											className='opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300'
-										/>
-										{item}
-									</Link>
-								</li>
-							)
-						)}
+						{quickLinks.links.map((item) => (
+							<li key={item.linkName}>
+								<Link
+									href={item.linkPath}
+									className='text-gray-300 hover:text-tertiary-ocean transition-colors flex items-center gap-2 group'
+								>
+									<ArrowRight
+										size={16}
+										className='opacity-0 -ml-4 group-hover:opacity-100 group-hover:ml-0 transition-all duration-300'
+									/>
+									{item.linkName}
+								</Link>
+							</li>
+						))}
 					</ul>
 				</div>
 
-				{/* Products (Optional - can be replaced with something else) */}
+				{/* Products */}
 				<div>
 					<h3 className='text-xl font-semibold mb-6 relative inline-block'>
-						Our Products{" "}
+						{productLinks.title}{" "}
 						<span className='absolute-bottom-2 left-0 w-1/2 h-1 bg-tertiary-ocean rounded-full'></span>
 					</h3>
 					<ul className='space-y-3'>
-						{[
-							{ name: "Vegetables", slug: "vegetables" },
-							{ name: "Fruits", slug: "fruits" },
-							{ name: "Rice", slug: "rice" },
-							{ name: "Spices", slug: "spices" },
-							{
-								name: "Aayush Products",
-								slug: "aayush-products",
-							},
-						].map((item) => (
-							<li key={item.name}>
+						{productLinks.links.map((item) => (
+							<li key={item.linkName}>
 								<Link
-									href={`/product/${item.slug}`}
+									href={item.linkPath}
 									className='text-gray-300 hover:text-tertiary-ocean transition-colors'
 								>
-									{item.name}
+									{item.linkName}
 								</Link>
 							</li>
 						))}
@@ -103,37 +102,36 @@ const Footer = () => {
 				{/* Contact Info */}
 				<div>
 					<h3 className='text-xl font-semibold mb-6 relative inline-block'>
-						Contact Us{" "}
+						{contactInfo.title}{" "}
 						<span className='absolute -bottom-2 left-0 w-1/2 h-1 bg-tertiary-ocean rounded-full'></span>
 					</h3>
 					<ul className='space-y-4'>
-						<li className='flex items-start gap-3 text-gray-300'>
-							<MapPin
-								size={20}
-								className='text-tertiary-ocean shrink-0 mt-1'
-							/>
-							<span className='text-sm'>
-								Anupama Society, Body Gate, A-6, Phase 1,
-								Siddarth Nagar Society, Aundh, Pune, Maharashtra
-								411007
-							</span>
-						</li>
-						<li className='flex items-center gap-3 text-gray-300'>
-							<Phone
-								size={20}
-								className='text-tertiary-ocean shrink-0'
-							/>
-							<span className='text-sm'>+91 7887322121</span>
-						</li>
-						<li className='flex items-center gap-3 text-gray-300'>
-							<Mail
-								size={20}
-								className='text-tertiary-ocean shrink-0'
-							/>
-							<span className='text-sm break-all'>
-								evolvingtradesolutions@gmail.com
-							</span>
-						</li>
+						{contactInfo.items.map((item) => {
+							const Icon = contactIcons[item.type];
+							const isAddress = item.type === "address";
+							return (
+								<li
+									key={item.type}
+									className={`flex ${
+										isAddress ? "items-start" : "items-center"
+									} gap-3 text-gray-300`}
+								>
+									<Icon
+										size={20}
+										className={`text-tertiary-ocean shrink-0${
+											isAddress ? " mt-1" : ""
+										}`}
+									/>
+									<span
+										className={`text-sm${
+											item.type === "email" ? " break-all" : ""
+										}`}
+									>
+										{item.value}
+									</span>
+								</li>
+							);
+						})}
 					</ul>
 				</div>
 			</div>
@@ -142,40 +140,30 @@ const Footer = () => {
 			<div className='border-t border-white/10 pt-8'>
 				<div className='max-w-7xl mx-auto px-6 flex flex-col md:flex-row items-center justify-between gap-4'>
 					<p className='text-sm text-gray-400 text-center md:text-left'>
-						Copyright © {currentYear} Evolving Trade Solutions. All
-						rights reserved.
+						Copyright © {currentYear}{" "}
+						{companyInfo.copyright.companyName}.{" "}
+						{companyInfo.copyright.rightsText}
 					</p>
 					<div className='flex gap-4'>
-						<Link
-							href='https://www.facebook.com/profile.php?id=61585266255129'
-							aria-label='Facebook'
-							target='_blank'
-							className='bg-white/10 p-2 rounded-full hover:bg-tertiary-ocean hover:text-primary-blue transition-all duration-300'
-						>
-							<Facebook size={20} />
-						</Link>
-						{/* <Link
-							href='#'
-							aria-label="Twitter"
-							className='bg-white/10 p-2 rounded-full hover:bg-tertiary-ocean hover:text-primary-blue transition-all duration-300'
-						>
-							<Twitter size={20} />
-						</Link> */}
-						<Link
-							href='https://www.instagram.com/evolvingtradesolutions'
-							aria-label='Instagram'
-							target='_blank'
-							className='bg-white/10 p-2 rounded-full hover:bg-tertiary-ocean hover:text-primary-blue transition-all duration-300'
-						>
-							<Instagram size={20} />
-						</Link>
-						<Link
-							href='https://www.linkedin.com/in/evolvingtradesolutions-llp/'
-							aria-label='LinkedIn'
-							className='bg-white/10 p-2 rounded-full hover:bg-tertiary-ocean hover:text-primary-blue transition-all duration-300'
-						>
-							<Linkedin size={20} />
-						</Link>
+						{socialLinks.map((social) => {
+							const Icon = socialIcons[social.platform];
+							return (
+								<Link
+									key={social.platform}
+									href={social.href}
+									aria-label={social.label}
+									target={social.target}
+									rel={
+										social.target === "_blank"
+											? "noopener noreferrer"
+											: undefined
+									}
+									className='bg-white/10 p-2 rounded-full hover:bg-tertiary-ocean hover:text-primary-blue transition-all duration-300'
+								>
+									<Icon size={20} />
+								</Link>
+							);
+						})}
 					</div>
 				</div>
 			</div>

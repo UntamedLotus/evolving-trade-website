@@ -15,13 +15,13 @@ const Services = () => {
 		{
 			id: 1,
 			title: " Integrated Supply Solutions",
-			desc: "We deliver a carefully curated range of agricultural and food products through a reliable, end-to-end supply network. Our integrated approach ensures consistency, efficiency, and dependable delivery across global markets.",
+			desc: "We deliver range of products through a reliable, end-to-end supply network. Our integrated approach ensures consistency, efficiency, and dependable delivery across global markets.",
 			icon: Anchor,
 		},
 		{
 			id: 2,
 			title: "Responsible & Sustainable Sourcing",
-			desc: "We work closely with trusted farmers and producers who follow ethical and environmentally responsible practices. Our sourcing philosophy supports sustainability while maintaining high standards of quality and traceability.",
+			desc: "We work closely with trusted partners who follow ethical and environmentally responsible practices. Our sourcing philosophy supports sustainability while maintaining high standards of quality and traceability.",
 			icon: Earth,
 		},
 		{
@@ -30,12 +30,10 @@ const Services = () => {
 			desc: "Quality is central to everything we do. From sourcing and processing to packaging and shipment, every stage is managed with strict quality checks to meet international safety and compliance standards.",
 			icon: Shield,
 		},
-
-
 	];
 
 	return (
-		<div className="bg-primary-blue py-10">
+		<div className='bg-primary-blue py-10'>
 			<div className='py-10 px-6 md:px-20 lg:px-40 space-y-10 lg:space-y-20'>
 				<div className='flex flex-col items-center justify-center gap-4'>
 					<h2 className='text-3xl md:text-4xl font-bold text-white text-center'>
@@ -60,7 +58,7 @@ const Services = () => {
 								key={c.id}
 								className='bg-white shadow-lg hover:shadow-2xl border border-secondary-grey/20 hover:border-secondary-ocean py-10 px-6 flex flex-col gap-4 items-center justify-center rounded-2xl transition-all duration-300 transform hover:-translate-y-2 group'
 							>
-								<div className="p-4 bg-primary-blue/5 rounded-full group-hover:bg-primary-ocean transition-colors duration-300">
+								<div className='p-4 bg-primary-blue/5 rounded-full group-hover:bg-primary-ocean transition-colors duration-300'>
 									<Icon className='w-10 h-10 text-primary-ocean group-hover:text-white transition-colors duration-300' />
 								</div>
 								<h2 className='uppercase text-xl font-bold text-primary-blue group-hover:text-primary-ocean transition-colors duration-300 text-center'>

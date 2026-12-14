@@ -18,7 +18,7 @@ const CustomerCentric = () => {
 		{
 			title: "Our Values",
 			description:
-				"We operate with a commitment to quality, ethics, and transparency. By upholding responsible business practices, we aim to create sustainable growth for our farmers, partners, employees, and customers.",
+				"We operate with a commitment to quality, ethics, and transparency. By upholding responsible business practices, we aim to create sustainable growth for our partners, employees, and customers.",
 			icon: HeartHandshake,
 		},
 	];
